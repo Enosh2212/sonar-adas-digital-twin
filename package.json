@@ -1,0 +1,26 @@
+{
+  "name": "sonar-adas-digital-twin",
+  "version": "1.0.0",
+  "description": "Software-based Sonar ADAS digital twin simulating ultrasonic obstacle detection, ECU-style processing, driver alerts, buzzer logic, and live telemetry.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0"
+  },
+  "keywords": [
+    "adas",
+    "digital-twin",
+    "ultrasonic-sensor",
+    "obstacle-detection",
+    "html5-canvas",
+    "web-audio-api",
+    "javascript",
+    "automotive-simulation"
+  ],
+  "author": "Enosh David Singh",
+  "license": "MIT",
+  "devDependencies": {
+    "vite": "^5.4.11"
+  }
+}

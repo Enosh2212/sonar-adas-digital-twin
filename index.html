@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sonar ADAS Digital Twin</title>
+    <meta
+      name="description"
+      content="Software-based Sonar ADAS digital twin simulating ultrasonic sensing, ECU processing, driver alerts, buzzer logic, and live telemetry."
+    />
+  </head>
+  <body>
+    <div id="app">
+      <header class="hero">
+        <div class="brand-mark" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </div>
+        <div>
+          <p class="eyebrow">Software-only automotive sensing prototype</p>
+          <h1>Sonar ADAS Digital Twin</h1>
+          <p class="subtitle">
+            Virtual ultrasonic sensors, echo-time distance logic, ECU-style filtering, driver cluster alerts, buzzer patterns, and telemetry logging.
+          </p>
+        </div>
+        <div class="status-pill" id="systemHealthPill">Simulation Running</div>
+      </header>
+
+      <main class="layout">
+        <section class="panel simulation-panel">
+          <div class="panel-header">
+            <div>
+              <h2>Live Vehicle Simulation</h2>
+              <p>Virtual bumper sensor sends a sonar pulse, receives echo, and passes filtered telemetry to the virtual ECU.</p>
+            </div>
+            <button id="pauseButton" class="ghost-button">Pause</button>
+          </div>
+          <canvas id="sceneCanvas" width="1220" height="560" aria-label="Vehicle simulation canvas"></canvas>
+        </section>
+
+        <aside class="side-stack">
+          <section class="panel danger-card" id="safetyCard">
+            <span class="card-label">Safety State</span>
+            <strong id="stateLabel">SAFE</strong>
+            <p id="stateDescription">Obstacle is outside the warning zone.</p>
+          </section>
+
+          <section class="panel controls-panel">
+            <div class="panel-header compact">
+              <h2>Simulation Controls</h2>
+              <button id="resetButton" class="icon-button" title="Reset scenario">↺</button>
+            </div>
+
+            <label class="control-row">
+              <span>Obstacle Distance</span>
+              <strong id="distanceValue">220 cm</strong>
+              <input id="distanceInput" type="range" min="25" max="450" value="220" />
+            </label>
+
+            <label class="control-row">
+              <span>Vehicle Speed</span>
+              <strong id="speedValue">40 km/h</strong>
+              <input id="speedInput" type="range" min="0" max="120" value="40" />
+            </label>
+
+            <label class="control-row">
+              <span>Sensor Noise</span>
+              <strong id="noiseValue">±8 cm</strong>
+              <input id="noiseInput" type="range" min="0" max="30" value="8" />
+            </label>
+
+            <label class="control-row">
+              <span>Sensor Range</span>
+              <strong id="rangeValue">450 cm</strong>
+              <input id="rangeInput" type="range" min="150" max="600" value="450" />
+            </label>
+
+            <div class="button-grid">
+              <button id="beepButton" class="primary-button">Enable Beep</button>
+              <button id="exportButton" class="ghost-button">Export CSV</button>
+            </div>
+          </section>
+        </aside>
+
+        <section class="panel workflow-panel">
+          <div class="panel-header compact">
+            <div>
+              <h2>Virtual Circuit & Data Flow</h2>
+              <p>Modeled as software modules, matching the flow of a hardware-backed ADAS prototype.</p>
+            </div>
+          </div>
+          <div id="workflow" class="workflow"></div>
+        </section>
+
+        <section class="panel cluster-panel">
+          <div class="panel-header compact">
+            <h2>Driver Cluster</h2>
+          </div>
+          <div id="cluster" class="cluster">
+            <div class="cluster-ring">
+              <span id="clusterState">SAFE</span>
+              <strong id="clusterDistance">220 cm</strong>
+              <small id="clusterRecommendation">MAINTAIN SPEED</small>
+            </div>
+            <div class="buzzer-strip">
+              <span>Audible Alert</span>
+              <strong id="buzzerStatus">OFF</strong>
+              <canvas id="beepCanvas" width="360" height="80"></canvas>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel telemetry-panel">
+          <div class="panel-header compact">
+            <h2>Live Telemetry</h2>
+          </div>
+          <div class="telemetry-grid">
+            <div class="metric"><span>Raw Distance</span><strong id="rawMetric">-- cm</strong></div>
+            <div class="metric"><span>Filtered Distance</span><strong id="filteredMetric">-- cm</strong></div>
+            <div class="metric"><span>Echo Time</span><strong id="echoMetric">-- μs</strong></div>
+            <div class="metric"><span>TTC</span><strong id="ttcMetric">-- s</strong></div>
+            <div class="metric"><span>Buzzer Mode</span><strong id="buzzerMetric">OFF</strong></div>
+            <div class="metric"><span>Recommendation</span><strong id="recommendMetric">MAINTAIN SPEED</strong></div>
+          </div>
+        </section>
+
+        <section class="panel logic-panel">
+          <div class="panel-header compact"><h2>Detection Logic</h2></div>
+          <table>
+            <thead>
+              <tr><th>Zone</th><th>Range</th><th>Buzzer</th><th>Driver Action</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><span class="dot safe"></span>Safe</td><td>&gt; 150 cm</td><td>Off</td><td>Maintain speed</td></tr>
+              <tr><td><span class="dot caution"></span>Caution</td><td>80–150 cm</td><td>Slow beep</td><td>Reduce speed</td></tr>
+              <tr><td><span class="dot danger"></span>Danger</td><td>40–80 cm</td><td>Fast beep</td><td>Brake now</td></tr>
+              <tr><td><span class="dot critical"></span>Critical</td><td>&lt; 40 cm</td><td>Continuous</td><td>Emergency brake</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="panel readings-panel">
+          <div class="panel-header compact"><h2>Recent Readings</h2></div>
+          <div class="table-shell">
+            <table>
+              <thead>
+                <tr><th>Time</th><th>Raw</th><th>Filtered</th><th>Echo</th><th>State</th><th>TTC</th></tr>
+              </thead>
+              <tbody id="readingsBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

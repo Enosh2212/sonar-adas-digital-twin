@@ -1,0 +1,4 @@
+timestamp,sensorId,rawDistanceCm,filteredDistanceCm,echoTimeMicroseconds,vehicleSpeedKmph,alertState,buzzerMode,recommendation,ttcSec
+2026-06-17T10:45:21.532Z,front_center,86.4,82.9,4830.9,38,DANGER,FAST_BEEP,BRAKE NOW,0.79
+2026-06-17T10:45:21.712Z,front_center,94.2,88.1,5136.4,38,DANGER,FAST_BEEP,BRAKE NOW,0.83
+2026-06-17T10:45:21.892Z,front_center,112.8,105.4,6145.8,38,CAUTION,SLOW_BEEP,REDUCE SPEED,1.00
